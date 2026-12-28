@@ -1129,6 +1129,103 @@
     .p-name { font-family: var(--font-serif); font-size: 1.28rem; font-weight: 600; }
     .p-text { font-size: 0.94rem; color: var(--text-body); }
 
+    .board-example-spread {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 48px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 860px) {
+      .board-example-spread { grid-template-columns: 1fr; gap: 24px; margin-bottom: 36px; padding-bottom: 32px; }
+    }
+    .board-math-sheet {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-top: 3px solid var(--accent);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .board-math-head {
+      background: var(--bg-bar);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .board-math-body {
+      padding: 20px 22px;
+      font-size: 0.9rem;
+      color: var(--text-body);
+      line-height: 1.58;
+    }
+    .board-math-task {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line-strong);
+    }
+    .board-math-step {
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      color: var(--text-main);
+    }
+    .board-math-odd {
+      margin: 10px 0;
+      padding: 8px 12px;
+      background: var(--warn-bg);
+      border-left: 2px solid var(--warn);
+      color: var(--warn);
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+    }
+    .board-math-ans {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: var(--emerald-bg);
+      border-left: 2px solid var(--emerald);
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      font-weight: 600;
+    }
+    .board-example-info h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.22;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+    .board-example-info p {
+      font-size: 0.94rem;
+      color: var(--text-body);
+      margin-bottom: 14px;
+    }
+    .board-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-body);
+    }
+    .board-points li {
+      padding-left: 14px;
+      border-left: 2px solid var(--accent);
+    }
+    .board-points strong { color: var(--text-main); }
+
     .notion-course-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .notion-course-btn {
       background: transparent;
@@ -2192,6 +2289,36 @@
           <div class="p-code">03 / ТЕЛЕМОСТ</div>
           <div class="p-name">Видеосвязь 2 раза в неделю</div>
           <div class="p-text">Занятия проходят в Яндекс Телемосте без ограничений по времени. В группе до 5 человек — каждый активно участвует в разборе, а на случай пропуска или повторения темы сохраняется полноценная запись урока.</div>
+        </div>
+      </div>
+
+      <div class="board-example-spread">
+        <div class="board-math-sheet" aria-label="Пример оформления неравенства 2-й части ОГЭ по математике">
+          <div class="board-math-head">
+            <span>ДОСКА • ДЕМО ОГЭ 2027 • №20</span>
+            <span style="color:var(--emerald); font-weight:600;">КРИТЕРИИ ФИПИ: 2 / 2 БАЛЛА</span>
+          </div>
+          <div class="board-math-body">
+            <div class="board-math-task">Решите неравенство: x ≤ 9 / x</div>
+            <div class="board-math-step">1. Ограничение на переменную: x ≠ 0.</div>
+            <div class="board-math-step">2. Переносим всё в левую часть и приводим к общему знаменателю:</div>
+            <div class="board-math-step">   (x² − 9) / x ≤ 0  →  ((x − 3)(x + 3)) / x ≤ 0</div>
+            <div class="board-math-step">3. Метод интервалов: нули числителя x = −3, x = 3 (закрашены),</div>
+            <div class="board-math-step">   точка разрыва x = 0 (выколота). Знаки: (−) | (+) | (−) | (+).</div>
+            <div class="board-math-odd">Частая ловушка: домножение на x без учёта знака — теряем ветви решения и баллы на проверке.</div>
+            <div class="board-math-ans">Ответ: (−∞; −3] ∪ (0; 3]</div>
+          </div>
+        </div>
+
+        <div class="board-example-info">
+          <div class="p-code" style="margin-bottom:10px;">РАЗБОР С УРОКА • 2-Я ЧАСТЬ • 2/2 БАЛЛА</div>
+          <h3>Эталонное оформление <span class="nowrap">2-й части</span> по критериям ФИПИ</h3>
+          <p>В мини-группах мы не «угадываем» ответ и не домножаем неравенства на переменную вслепую — сразу ставим логику, которую эксперт засчитывает на максимальные <strong>2 из 2 баллов</strong>.</p>
+          <ul class="board-points">
+            <li><strong>Явное ограничение x ≠ 0:</strong> фиксируем область допустимых значений и выкалываем ноль на числовой прямой.</li>
+            <li><strong>Разность квадратов в числителе:</strong> раскладываем x² − 9 = (x − 3)(x + 3) для наглядного метода интервалов.</li>
+            <li><strong>Точные скобки в ответе:</strong> квадратная скобка у корней числителя и круглая у выколотого нуля.</li>
+          </ul>
         </div>
       </div>
 
