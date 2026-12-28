@@ -20,6 +20,9 @@
   <meta property="og:title" content="ОГЭ по математике в мини-группах (до 5 человек) — Капчиков К.А." />
   <meta property="og:description" content="Системная онлайн-подготовка к ОГЭ по математике в мини-группах до 5 человек. 2 занятия в неделю, первый месяц со скидкой 8 000 ₽, далее 9 600 ₽. Доска Holst и трекер Notion." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://konstantinkapchikov.github.io/math-and-physics-EGE-OGE/pilot.jpg" />
+  <meta property="og:image:alt" content="Капчиков Константин Алексеевич — мини-группы ОГЭ по математике" />
+  <meta name="twitter:image" content="https://konstantinkapchikov.github.io/math-and-physics-EGE-OGE/pilot.jpg" />
 
   <script>
     (function() {
@@ -1254,6 +1257,95 @@
       border-left: 2px solid var(--accent);
     }
     .board-points strong { color: var(--text-main); }
+
+    .part2-pitfalls {
+      margin-top: 22px;
+      padding: 16px 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--warn);
+      border-radius: 3px;
+    }
+    .part2-pitfalls-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--warn);
+      margin-bottom: 8px;
+    }
+    .part2-pitfalls ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-body);
+    }
+    .part2-pitfalls li::before {
+      content: "× ";
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .parent-report-box {
+      margin: 0 0 36px;
+      padding: 20px 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--emerald);
+      display: grid;
+      grid-template-columns: 0.36fr 0.64fr;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .parent-report-box { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
+    }
+    .parent-report-sample {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      background: var(--bg-alt);
+      padding: 12px 14px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+    }
+
+    .schedule-strip {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-top: 2px solid var(--accent);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 820px) {
+      .schedule-strip { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
+    }
+    .schedule-slot-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-text);
+      margin-bottom: 4px;
+    }
+    .schedule-strip strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+    .schedule-strip span {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
 
     .notion-course-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .notion-course-btn {
@@ -2630,7 +2722,7 @@
         <div class="sec-head" style="margin-bottom: 28px;">
           <span class="sec-eyebrow">09 / Запись в мини-группу</span>
           <div>
-            <h2>Записаться на <em>пробное</em>&nbsp;<span class="nowrap">(0&nbsp;₽)</span></h2>
+            <h2>Записаться на <em>пробное</em> <span class="nowrap">(0&nbsp;₽)</span></h2>
             <p class="sec-lead">Отвечаю обычно за 15–20 минут (максимум до 2 часов) — подберём группу по уровню и согласуем слот на пробное занятие.</p>
           </div>
         </div>
@@ -2748,7 +2840,7 @@
   <div class="modal-overlay" id="imageModal" role="dialog" aria-modal="true" aria-label="Просмотр изображения" onclick="if(event.target===this) closeModal('imageModal')">
     <div class="img-modal-box">
       <button type="button" class="modal-x" onclick="closeModal('imageModal')" aria-label="Закрыть">✕</button>
-      <img id="imageModalImg" src="award.jpg" alt="Просмотр изображения" />
+      <img id="imageModalImg" src="award.jpg" alt="Просмотр изображения" loading="lazy" />
       <div class="img-modal-caption" id="imageModalCaption"></div>
     </div>
   </div>
