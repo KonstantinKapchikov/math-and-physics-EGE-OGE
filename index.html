@@ -1468,35 +1468,132 @@
     .calc-price-out.bump { transform: scale(1.05); }
 
     /* ============================================================
-       07 // РЕЗУЛЬТАТЫ И ОТЗЫВЫ
+       07 // РЕАЛЬНЫЕ ОТЗЫВЫ С ПРОФИ.РУ (2x2 РЕДАКЦИОННАЯ СЕТКА)
        ============================================================ */
-    .outcomes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1.5px solid var(--line-strong);
+    .profi-verify-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--accent);
     }
-    @media (max-width: 900px) { .outcomes-grid { grid-template-columns: 1fr; } }
-
-    .outcome-col { padding: 30px 28px 24px 0; border-bottom: 1px solid var(--line); }
-    .outcome-col:not(:first-child) { padding-left: 28px; border-left: 1px solid var(--line); }
-    @media (max-width: 900px) {
-      .outcome-col, .outcome-col:not(:first-child) { padding: 24px 0; border-left: none; }
+    .profi-rating-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 18px;
     }
-    .outcome-tag { font-family: var(--font-mono); font-size: 0.69rem; color: var(--text-muted); letter-spacing: 0.08em; }
-    .outcome-score { font-family: var(--font-serif); font-size: 2.15rem; font-weight: 700; color: var(--accent-text); margin: 6px 0 10px; line-height: 1.1; }
-    .outcome-col h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 8px; }
-    .outcome-col p { font-size: 0.91rem; color: var(--text-body); }
-    .outcome-quote {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--line-strong);
+    .profi-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.08rem;
-      line-height: 1.48;
+      font-size: 1.45rem;
+      font-weight: 700;
       color: var(--text-main);
     }
-    .outcome-author { margin-top: 8px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+    .profi-stars {
+      color: #d9931a;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+    }
+    .profi-verify-meta {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+    .profi-verify-meta strong { color: var(--text-main); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 840px) { .reviews-grid { grid-template-columns: 1fr; gap: 16px; } }
+
+    .review-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.28s var(--ease-spring), border-color 0.25s ease;
+    }
+    .review-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-text);
+    }
+    @media (max-width: 640px) { .review-card { padding: 20px; } }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .review-author {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+    .review-subject {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--accent-text);
+      font-weight: 600;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .review-meta-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .review-stars {
+      color: #d9931a;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+    .review-date {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+    .review-body {
+      font-size: 0.93rem;
+      color: var(--text-body);
+      line-height: 1.62;
+      margin: 0;
+    }
+    .review-foot {
+      padding-top: 12px;
+      border-top: 1px dashed var(--line-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .review-verified {
+      color: var(--emerald);
+      font-weight: 600;
+    }
 
     /* ============================================================
        08 // FAQ И 09 // ФОРМА ЗАПИСИ (152-ФЗ)
@@ -1781,7 +1878,7 @@
         <a href="#calculator" onclick="toggleMobileNav(false)">Шкала ФИПИ</a>
         <a href="#notion" onclick="toggleMobileNav(false)">Кабинет Notion</a>
         <a href="#tuition" onclick="toggleMobileNav(false)">Стоимость и скидка</a>
-        <a href="#outcomes" onclick="toggleMobileNav(false)">Результаты</a>
+        <a href="#outcomes" onclick="toggleMobileNav(false)">Отзывы (5,0)</a>
         <a href="#faq" onclick="toggleMobileNav(false)">Частые вопросы</a>
       </div>
     </nav>
@@ -2226,40 +2323,109 @@
     </div>
   </section>
 
-  <!-- 07 // РЕЗУЛЬТАТЫ УЧЕНИКОВ -->
+  <!-- 07 // РЕАЛЬНЫЕ ОТЗЫВЫ С ПРОФИ.РУ -->
   <section id="outcomes" class="band-main pad-lg reveal">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-eyebrow">07 / Результаты</span>
-        <h2>Кейсы и <em>отзывы</em> по ОГЭ</h2>
+        <span class="sec-eyebrow">07 / Отзывы с Профи.ру</span>
+        <div>
+          <h2>Реальные <em>отзывы</em> учеников и родителей</h2>
+          <p class="sec-lead">Все отзывы ниже опубликованы на Профи.ру и прошли проверку площадки. Тот же системный подход — пошаговые разборы на онлайн-доске, поиск пробелов и регулярные отчёты родителям — лежит в основе мини-групп по ОГЭ.</p>
+        </div>
       </div>
 
-      <div class="outcomes-grid">
-        <article class="outcome-col">
-          <div class="outcome-tag">ОГЭ МАТЕМАТИКА • 9 КЛАСС</div>
-          <div class="outcome-score">10 → 24&nbsp;б.</div>
-          <h3>Максим (отбор в физмат 10 класс)</h3>
-          <p>На старте был риск не пройти порог по геометрии. Разобрали теоремы на чертежах в Holst, закрыли №1–19 и подключили №20–21 из 2-й части.</p>
-          <blockquote class="outcome-quote">«Константин показал, как видеть фигуры без зубрёжки. На пробнике — 24 балла, твёрдая пятёрка и проходной в профильный класс!»</blockquote>
-          <div class="outcome-author">— Максим и его папа Андрей</div>
+      <div class="profi-verify-strip">
+        <div class="profi-rating-group">
+          <div class="profi-score-pill">
+            <span>5,0</span>
+            <span class="profi-stars" aria-label="Рейтинг 5 из 5">★★★★★</span>
+          </div>
+          <div class="profi-verify-meta">
+            <strong>4 проверенных отзыва</strong> на Профи.ру • Паспорт и профиль верифицированы
+          </div>
+        </div>
+        <a href="https://profi.ru/profile/KapchikovKA/" target="_blank" rel="noopener noreferrer" class="profi-badge">Смотреть все отзывы на Профи.ру ↗</a>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div>
+            <div class="review-head">
+              <div>
+                <div class="review-author">Мария</div>
+                <div class="review-subject">Подготовка к экзаменам • ЕГЭ база</div>
+              </div>
+              <div class="review-meta-right">
+                <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+                <div class="review-date">23 декабря 2026</div>
+              </div>
+            </div>
+            <blockquote class="review-body">«Репетитор очень классный, всё понятно объясняет. Сейчас постепенно готовимся к ЕГЭ, уже чувствую, что экзамен по математике будет сдать проще. Из-за школьных учителей некоторые темы я могла не до конца понять, но именно с вами я начала лучше понимать многие задания, и как правильно их решать. Думаю, что до 11 класса точно будем заниматься:)»</blockquote>
+          </div>
+          <div class="review-foot">
+            <span class="review-verified">✓ Проверенный отзыв • Профи.ру</span>
+            <span>Понятная логика без зубрёжки</span>
+          </div>
         </article>
 
-        <article class="outcome-col">
-          <div class="outcome-tag">ОГЭ МАТЕМАТИКА • 9 КЛАСС</div>
-          <div class="outcome-score">7 → 20&nbsp;б.</div>
-          <h3>Алина (уверенная «4» и запас до «5»)</h3>
-          <p>В начале года путалась в дробях, степенях и текстовых задачах №1–5. За 3 месяца вышли на стабильные 18–20 баллов и уверенные 5/5 по геометрии.</p>
-          <blockquote class="outcome-quote">«В Notion сразу видно, сдала ли дочка домашку и где ошиблась. Пропала паника перед экзаменом, появилась система.»</blockquote>
-          <div class="outcome-author">— Ольга, мама Алины</div>
+        <article class="review-card">
+          <div>
+            <div class="review-head">
+              <div>
+                <div class="review-author">Инга</div>
+                <div class="review-subject">Алгебра • Подготовка к МЦКО</div>
+              </div>
+              <div class="review-meta-right">
+                <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+                <div class="review-date">1 октября 2026</div>
+              </div>
+            </div>
+            <blockquote class="review-body">«Хочу поблагодарить репетитора за продуктивную работу. За месяц ребёнок был подготовлен к МЦКО — результат оказался хорошим, ребёнок уверенно справился с заданиями. Отдельно отмечу системность: репетитор регулярно присылал отчёт о пройденном материале и давал обратную связь по ошибкам. Также очень ценно, что на все вопросы и уточнения он откликался оперативно. Спасибо за ответственный подход и внимание!»</blockquote>
+          </div>
+          <div class="review-foot">
+            <span class="review-verified">✓ Проверенный отзыв • Профи.ру</span>
+            <span>Системность и отчёты родителям</span>
+          </div>
         </article>
 
-        <article class="outcome-col">
-          <div class="outcome-tag">ОГЭ МАТЕМАТИКА • 9 КЛАСС</div>
-          <div class="outcome-score">14 → 27&nbsp;б.</div>
-          <h3>Егор (цель — профильный 10 класс)</h3>
-          <p>Нужно было уверенно брать 2-ю часть. Поставили на поток оформление №20, №21 и №23 по критериям ФИПИ — без обидных снятий баллов.</p>
-          <blockquote class="outcome-quote">«Нравится, что всё разложено по шагам: зачем нужна каждая формула и как правильно записать решение, чтобы эксперт поставил 2 из 2.»</blockquote>
-          <div class="outcome-author">— Егор, 9 класс</div>
+        <article class="review-card">
+          <div>
+            <div class="review-head">
+              <div>
+                <div class="review-author">Мария</div>
+                <div class="review-subject">Математика • Алгебра и геометрия</div>
+              </div>
+              <div class="review-meta-right">
+                <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+                <div class="review-date">6 августа 2026</div>
+              </div>
+            </div>
+            <blockquote class="review-body">«Пробным уроком с репетитором по алгебре и геометрии — очень довольна! Была задача освежить в памяти ребёнка программу 7-го класса. Репетитор сразу нашёл подход к моему сыну, атмосфера получилась спокойная и доброжелательная. Материал подаётся понятно, без спешки: сложные темы разбирают пошагово, с примерами. Работали на онлайн-доске, что очень удобно! Отдельно отмечу, что педагог грамотно определил пробелы и рассказал, как будет их закрывать. Спасибо за урок, планируем продолжать занятия!»</blockquote>
+          </div>
+          <div class="review-foot">
+            <span class="review-verified">✓ Проверенный отзыв • Профи.ру</span>
+            <span>Диагностика пробелов и онлайн-доска</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div>
+            <div class="review-head">
+              <div>
+                <div class="review-author">Зульфия</div>
+                <div class="review-subject">Физика и математика • 7 класс</div>
+              </div>
+              <div class="review-meta-right">
+                <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+                <div class="review-date">6 августа 2026</div>
+              </div>
+            </div>
+            <blockquote class="review-body">«Был запрос на обучение физике 7 класса. Дочь закончила 7 класс, физику не понимает, попросила найти репетитора, чтобы понять материал. Сегодня прошло первое занятие. Ребёнок сказал, что ему заниматься комфортно, будет продолжать занятия дальше с этим преподавателем. В процессе занятия преподаватель увидел, что есть пробелы и по математике, и одновременно стал подтягивать математику, за что ему особая благодарность. Я обратила внимание, что уже на первом занятии дочь начала оперировать терминологией физики, а не просто буквенными обозначениями, начала понимать материал. Я как родитель более чем довольна.»</blockquote>
+          </div>
+          <div class="review-foot">
+            <span class="review-verified">✓ Проверенный отзыв • Профи.ру</span>
+            <span>Понимание смысла, а не шаблонов</span>
+          </div>
         </article>
       </div>
     </div>
