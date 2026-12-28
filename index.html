@@ -1199,6 +1199,35 @@
       font-size: 0.81rem;
       font-weight: 600;
     }
+    .board-example-frame {
+      position: relative;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      overflow: hidden;
+      background: #ffffff;
+      cursor: zoom-in;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+    }
+    .board-example-frame:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-float);
+    }
+    .board-example-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .board-zoom-tag {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(12, 13, 16, 0.84);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      padding: 5px 10px;
+      border-radius: 3px;
+    }
     .board-example-info h3 {
       font-family: var(--font-serif);
       font-size: 1.55rem;
@@ -2293,21 +2322,9 @@
       </div>
 
       <div class="board-example-spread">
-        <div class="board-math-sheet" aria-label="Пример оформления неравенства 2-й части ОГЭ по математике">
-          <div class="board-math-head">
-            <span>ДОСКА • ДЕМО ОГЭ 2027 • №20</span>
-            <span style="color:var(--emerald); font-weight:600;">КРИТЕРИИ ФИПИ: 2 / 2 БАЛЛА</span>
-          </div>
-          <div class="board-math-body">
-            <div class="board-math-task">Решите неравенство: x ≤ 9 / x</div>
-            <div class="board-math-step">1. Ограничение на переменную: x ≠ 0.</div>
-            <div class="board-math-step">2. Переносим всё в левую часть и приводим к общему знаменателю:</div>
-            <div class="board-math-step">   (x² − 9) / x ≤ 0  →  ((x − 3)(x + 3)) / x ≤ 0</div>
-            <div class="board-math-step">3. Метод интервалов: нули числителя x = −3, x = 3 (закрашены),</div>
-            <div class="board-math-step">   точка разрыва x = 0 (выколота). Знаки: (−) | (+) | (−) | (+).</div>
-            <div class="board-math-odd">Частая ловушка: домножение на x без учёта знака — теряем ветви решения и баллы на проверке.</div>
-            <div class="board-math-ans">Ответ: (−∞; −3] ∪ (0; 3]</div>
-          </div>
+        <div class="board-example-frame" onclick="openImageModal('board-oge-2027.jpg', 'Разбор неравенства x ≤ 9/x (демо ОГЭ 2027) — 2 из 2 баллов')">
+          <img src="board-oge-2027.jpg" alt="Фотография разбора неравенства x ≤ 9/x на онлайн-доске для ОГЭ по математике" width="1200" height="560" loading="lazy" decoding="async" />
+          <span class="board-zoom-tag">Нажмите, чтобы увеличить ↗</span>
         </div>
 
         <div class="board-example-info">
@@ -3188,7 +3205,7 @@
       return true;
     }
 
-    const ALLOWED_MODAL_IMAGES = new Set(['award.jpg', 'pilot.jpg']);
+    const ALLOWED_MODAL_IMAGES = new Set(['award.jpg', 'pilot.jpg', 'board-oge-2027.jpg']);
 
     function sanitizeText(val, maxLen) {
       return String(val || '')
